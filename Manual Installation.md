@@ -23,6 +23,7 @@ class App.Base
   update: ->
     $this.edit()
     return
+```
 
 Create ```global.js.coffee``
 ```
