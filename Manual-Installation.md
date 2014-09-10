@@ -50,12 +50,12 @@ Initialize and call the current controller action's matching class and function 
 For ERB:
 ```
 <script>
-    jQuery(function() {
-        window.$this = new (App.#{controller_path.split(/\/|_/).map(&:capitalize).join('')} || App.Base)();
-        if (typeof $this.#{action_name} === 'function') {
-          return $this.#{action_name}.call();
-        }
-    });
+  jQuery(function() {
+    window.$this = new (App.<%= controller_path.split(/\/|_/).map(&:capitalize).join('') %> || App.Base)();
+    if (typeof $this.<%= action_name %> === 'function') {
+      return $this.<%= action_name%>.call();
+    }
+  });
 </script>
 ```
 
