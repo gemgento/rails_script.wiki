@@ -1,11 +1,3 @@
-Add this line to your application's Gemfile:
-
-    gem 'rails_script'
-
-And then execute:
-
-    $ bundle
-
 Create ```base.js.coffee```
 
 ```
