@@ -43,6 +43,7 @@ Include ```base``` before the javascripts tree
 .
 //= require base
 //= require tree.
+```
 
 Initialize and call the current controller action's matching class and function from the application layout.  Add the following just before the closing body tag.
 
