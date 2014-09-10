@@ -9,7 +9,7 @@ And then execute:
 Create ```base.js.coffee```
 
 ```
-\# app/assets/javascripts/base.js.coffee
+# app/assets/javascripts/base.js.coffee
 window.App ||= {}
 class App.Base
 
