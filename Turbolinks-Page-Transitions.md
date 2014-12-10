@@ -1,4 +1,4 @@
-[Turbolinks](https://github.com/rails/turbolinks) is a great way to increase site performance since assets aren't loaded everytime and only the body of the page is refreshed.  Another bonus is being able to transition between pages.  Using the following ```Transitions``` class, we can hook into the ```page:fetch``` and ```page:change``` TurboLinks callbacks in order to provider a fade out/in transition.
+[Turbolinks](https://github.com/rails/turbolinks) is a great way to increase site performance since assets aren't loaded everytime and only the body of the page is refreshed.  Another bonus is being able to transition between pages.  Using the following ```Transitions``` class, we can hook into the ```page:fetch``` and ```page:change``` TurboLinks callbacks in order to provide a fade out/in transition between ```GET``` requests.
 
 We are using CSS3 animations provided by - http://daneden.github.io/animate.css/
 ```
@@ -32,3 +32,5 @@ class Element.Transitions
 
     return
 ```
+
+Animate.css comes with tons of animations that could be used, such as sliding, wiping, bouncing, etc.  Additionally, you don't need to fade the entire ```<body>``` element, instead you could target a specific element, such as the main content.
