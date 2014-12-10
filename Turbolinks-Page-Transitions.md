@@ -11,23 +11,21 @@ class App.Base
     return this
 ```
 ```
-# app/assets/javascripts/elements/transitions.js.coffee
 window.Element ||= {}
 class Element.Transitions
 
   constructor: ->
-    $(document).on 'page:change', ->
+    $(document).on 'page:change.transition', ->
       $(window).trigger 'resize'
 
-    $('a').on 'click', ->
-      $(document).on 'page:fetch', ->
-        $('.main').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', ->
-          $(this).removeClass('animated fadeOut')
-          return
+    $('a').on 'click.transition', ->
+      console.log 'here'
+      $(document).on 'page:fetch.transition', ->
+        $('body').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
 
-      $(document).on 'page:change', ->
-        $('.main').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', ->
-          $(this).removeClass('animated fadeIn')
+      $(document).on 'page:change.transition', ->
+        $('body').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', ->
+          $(this).removeClass('animated fadeOut fadeIn')
           return
 
       return
