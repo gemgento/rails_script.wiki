@@ -7,13 +7,13 @@ window.App ||= {}
 class App.Base
 
   constructor: ->
-    new App.Transitions
+    App.transitions = new Element.Transitions
     return this
 ```
 ```
-# app/assets/javascripts/transitions.js.coffee
-window.App ||= {}
-class App.Transitions
+# app/assets/javascripts/elements/transitions.js.coffee
+window.Element ||= {}
+class Element.Transitions
 
   constructor: ->
     $(document).on 'page:change', ->
