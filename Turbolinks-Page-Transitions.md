@@ -15,22 +15,14 @@ window.Element ||= {}
 class Element.Transitions
 
   constructor: ->
-    $(document).on 'page:change.transition', ->
-      $(window).trigger 'resize'
+    $(document).one 'page:fetch.transition', ->
+      $('#main-content').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend',
 
-    $('a').on 'click.transition', ->
-      console.log 'here'
-      $(document).on 'page:fetch.transition', ->
-        $('body').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
+    $(document).one 'page:change.transition', ->
+      $('#main-content').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
 
-      $(document).on 'page:change.transition', ->
-        $('body').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', ->
-          $(this).removeClass('animated fadeOut fadeIn')
-          return
-
-      return
-
-    return
+    $(document).one 'page:restore.transition', ->
+      $('#main-content').removeClass('animated fadeOut fadeIn')
 ```
 
 Animate.css comes with tons of animations that could be used, such as sliding, wiping, bouncing, etc.  Additionally, you don't need to fade the entire ```<body>``` element, instead you could target a specific element, such as the main content.
