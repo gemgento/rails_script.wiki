@@ -16,7 +16,7 @@ class Element.Transitions
 
   constructor: ->
     $(document).one 'page:fetch.transition', ->
-      $('#main-content').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend',
+      $('#main-content').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
 
     $(document).one 'page:change.transition', ->
       $('#main-content').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
