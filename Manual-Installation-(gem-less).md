@@ -2,7 +2,7 @@ NOTE: You will not be able to use ```Utility.RailsVars``` without including the 
 
 Create ```base.js.coffee```
 
-```
+```coffee
 # app/assets/javascripts/base.js.coffee
 window.App ||= {}
 class App.Base
@@ -44,15 +44,15 @@ class App.Base
               jQuery(element).off event, handler.handler
 ```
 
-Create ```global.js.coffee``
-```
+Create ```global.js.coffee```
+```coffee
 # app/assets/javascripts/global.js.coffee
 window.App ||= {}
 ```
 
 Include ```base``` before the javascripts tree
-```
-# app/assets/javascripts/application.js
+```javascript
+// app/assets/javascripts/application.js
 .
 .
 .
@@ -67,7 +67,7 @@ Include ```base``` before the javascripts tree
 Initialize and call the current controller action's matching class and function from the application layout.  Add the following just before the closing body tag.
 
 For ERB:
-```
+```erb
 <script>
   (function() {
     window.$this = new (App.#{ controller_path.split(/\/|_/).map(&:capitalize).join('') } || App.Base)();
@@ -85,7 +85,7 @@ For ERB:
 ```
 
 For HAML:
-```
+```haml
 :javascript
   (function() {
     window.$this = new (App.#{ controller_path.split(/\/|_/).map(&:capitalize).join('') } || App.Base)();
