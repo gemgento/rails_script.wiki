@@ -15,14 +15,25 @@ window.Element ||= {}
 class Element.Transitions
 
   constructor: ->
-    $(document).one 'page:fetch.transition', ->
+    $(document).one 'page:fetch.transition', =>
       $('body').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
+      App.transitionLoader = setTimeout( ->
+        $('#ajax-loader').fadeIn('slow')
+      , 1500
+      )
 
-    $(document).one 'page:change.transition', ->
+    $(document).one 'page:change.transition', =>
       $('body').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
+      if App.transitionLoader?
+        window.clearTimeout(App.transitionLoader)
 
-    $(document).one 'page:restore.transition', ->
-      $('body').removeClass('animated fadeOut fadeIn')
+
+    $(document).one 'page:restore.transition', =>
+      $('bodyt').removeClass('animated fadeOut fadeIn')
+      if App.transitionLoader?
+        window.clearTimeout(App.transitionLoader)
 ```
+
+The above example includes a 1.5s timeout that shows a loader element.  If you have a page that takes a while to load, showing a loading animation will let the user know that something is happening.
 
 Animate.css comes with tons of animations that could be used, such as sliding, wiping, bouncing, etc.  Additionally, you don't need to fade the entire ```<body>``` element, instead you could target a specific element, such as the main content.
