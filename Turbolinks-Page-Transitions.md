@@ -15,23 +15,36 @@ window.Element ||= {}
 class Element.Transitions
 
   constructor: ->
-    $(document).one 'page:fetch.transition', =>
-      $('.main-content').addClass('animated fadeOut').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
-      App.transitionLoader = setTimeout( ->
-        $('#ajax-loader').fadeIn('slow')
-      , 1500
-      )
+    $(document).one 'page:fetch.transition', @out
+    $(document).one 'page:change.transition', @in
+    $(document).one 'page:before-unload.transition', @remove
 
-    $(document).one 'page:change.transition', =>
-      $('.main-content').addClass('animated fadeIn').one 'webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend'
-      if App.transitionLoader?
-        window.clearTimeout(App.transitionLoader)
+    return this
 
 
-    $(document).one 'page:restore.transition', =>
-      $('.main-content').removeClass('animated fadeOut fadeIn')
-      if App.transitionLoader?
-        window.clearTimeout(App.transitionLoader)
+  out: =>
+    console.log 'out'
+    $('#main-container .page-content').addClass('animated fadeOut')
+    App.transitionLoader = setTimeout( ->
+      $('#ajax-loader').fadeIn('slow')
+    , 1500
+    )
+    return
+
+
+  in: =>
+    console.log 'in'
+    $('#main-container .page-content').addClass('animated fadeIn')
+    window.clearTimeout(App.transitionLoader) if App.transitionLoader?
+    return
+
+
+  remove: =>
+    console.log 'remove'
+    $('#main-container .page-content').removeClass('animated fadeOut fadeIn')
+    $('#ajax-loader').hide()
+    window.clearTimeout(App.transitionLoader) if App.transitionLoader?
+    return
 ```
 
 The above example will fade out/in the main-content and also includes a 1.5s timeout that shows a loader element.  If you have a page that takes a while to load, showing a loading animation will let the user know that something is happening.
