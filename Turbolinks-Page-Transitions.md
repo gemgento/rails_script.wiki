@@ -23,7 +23,6 @@ class Element.Transitions
 
 
   out: =>
-    console.log 'out'
     $('#main-container .page-content').addClass('animated fadeOut')
     App.transitionLoader = setTimeout( ->
       $('#ajax-loader').fadeIn('slow')
@@ -33,14 +32,12 @@ class Element.Transitions
 
 
   in: =>
-    console.log 'in'
     $('#main-container .page-content').addClass('animated fadeIn')
     window.clearTimeout(App.transitionLoader) if App.transitionLoader?
     return
 
 
   remove: =>
-    console.log 'remove'
     $('#main-container .page-content').removeClass('animated fadeOut fadeIn')
     $('#ajax-loader').hide()
     window.clearTimeout(App.transitionLoader) if App.transitionLoader?
