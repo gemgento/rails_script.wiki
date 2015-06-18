@@ -18,6 +18,7 @@ class Element.Transitions
     $(document).one 'page:fetch.transition', @out
     $(document).one 'page:change.transition', @in
     $(document).one 'page:before-unload.transition', @remove
+    $(document).one 'page:restore.transition', @remove
 
     return this
 
