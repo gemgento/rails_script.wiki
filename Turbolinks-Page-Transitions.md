@@ -34,6 +34,7 @@ class Element.Transitions
 
   in: =>
     $('#main-container .page-content').addClass('animated fadeIn')
+    setTimeout( @remove, 1000 )
     window.clearTimeout(App.transitionLoader) if App.transitionLoader?
     return
 
