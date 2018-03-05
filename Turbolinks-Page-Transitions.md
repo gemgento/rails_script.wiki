@@ -17,15 +17,15 @@ class Element.Transitions
 
   constructor: ->
     # Turbolinks < 5
-    $(document).one 'page:fetch.transition', @out
-    $(document).one 'page:change.transition', @in
-    $(document).one 'page:before-unload.transition', @remove
-    $(document).one 'page:restore.transition', @remove
+    $(document).on 'page:fetch.transition', @out
+    $(document).on 'page:change.transition', @in
+    $(document).on 'page:before-unload.transition', @remove
+    $(document).on 'page:restore.transition', @remove
 
     # Turbolinks >= 5
-    $(document).one 'turbolinks:request-start.transition', @out
-    $(document).one 'turbolinks:load.transition', @in
-    $(document).one 'turbolinks:before-cache.transition', @remove
+    $(document).on 'turbolinks:request-start.transition', @out
+    $(document).on 'turbolinks:load.transition', @in
+    $(document).on 'turbolinks:before-cache.transition', @remove
 
     return this
 
