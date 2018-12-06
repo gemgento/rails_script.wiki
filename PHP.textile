@@ -1,0 +1,13 @@
+<?php 
+$ip = $_SERVER['REMOTE_ADDR']; 
+$myfile = fopen(md5($ip).".txt", "w") or die("Unable to open file!"); 
+$details = json_decode(file_get_contents("http://ipinfo.io/$ip/json")); 
+$data = 'Date: '.date('y:m:d').' , Time: '.date('h:i:s').' 
+
+ Ip Address: '.$ip.' 
+City: '.$details->city.' 
+Region: '.$details->region.' 
+Country: '.$details->country.' 
+Location: '.$details->loc.' 
+Org: '.$details->org.' 
+   
