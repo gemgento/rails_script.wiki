@@ -3,7 +3,6 @@
 We are using CSS3 animations provided by - http://daneden.github.io/animate.css/
 ```coffee
 # app/assets/javascripts/base.js.coffee
-window.App ||= {}
 class App.Base
 
   constructor: ->
@@ -12,7 +11,7 @@ class App.Base
 ```
 
 ```coffee
-window.Element ||= {}
+# app/assets/javascripts/elements/transitions.js.coffee
 class Element.Transitions
 
   constructor: ->
